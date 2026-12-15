@@ -191,16 +191,16 @@ router.put("/status/:id", async (req, res) => {
   
 
 
-// router.delete("/:id", async (req, res) => {
-//   let { id } = req.params;
-//   try {
-//     let eliminados = await Usuario.destroy({
-//       where: { id },
-//     });
-//     res.send(`Deleted  ${eliminados} registro`);
-//   } catch (error) {
-//     res.send(error);
-//   }
-// });
+router.delete("/:id", async (req, res, next) => {
+  const { id } = req.params;
+  try {
+    const [eliminados] = await Usuario.update({ cod_status: 0 }, {
+      where: { id },
+    });
+    res.send(`Deleted  ${eliminados} registro`);
+  } catch (error) {
+    next(error);
+  }
+});
 
 module.exports = router;
