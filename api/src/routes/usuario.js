@@ -6,30 +6,30 @@ const { Usuario,Perfil,Status,Perfilmenu } = require("../db");
 const { Sequelize, Op } = require("sequelize");
 const router = Router();
 
-router.get("/", function (req, res, next) {
+router.get("/", async function (req, res, next) {
   try {
     const { id } = req.query;
  
     if (id) {
-      Usuario.findByPk(id)
-      .then((resp) => {
-        resp.length
-          ? res.send(resp)
-          : res.send({ message: "No pude acceder a  Usuarios" });
+      const resp = await Usuario.findOne({
+        where: { id, cod_status: { [Op.ne]: 0 } },
       });
+      resp
+        ? res.send(resp)
+        : res.send({ message: "No pude acceder a  Usuarios" });
     } else {
-      Usuario.findAll(
-        { include: [
+      const resp = await Usuario.findAll(
+        { where: { cod_status: { [Op.ne]: 0 } },
+          include: [
           {model: Perfil},
           {model: Status},
         ],
           order: [["name", "ASC"]],
         }
-      ).then((resp) => {
-        resp.length
-          ? res.send(resp)
-          : res.send({ message: "No pude acceder a Usuario" });
-      });
+      );
+      resp.length
+        ? res.send(resp)
+        : res.send({ message: "No pude acceder a Usuario" });
     }
   } catch (error) {
     console.log('error: ', error);
