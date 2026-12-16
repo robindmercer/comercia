@@ -86,11 +86,13 @@ router.get("/marketing", async function (req, res, next) {
              'fecha', c.fecha,
              'id', f.id,
              'moneda', f.moneda,
-             'nombre', c.nombre,
+             'nombre', cl.nombre,
              'observ', c.observ,
              'status', f.cod_status,
              'subtotal', f.subtotal,
+             'iva', f.iva,
              'total', f.total,
+             'dhl', f.dhl,
              'vencimiento', c.vencimiento,
              'vendedor', c.vendedor,
              'cliname', cl.nombre,
@@ -432,7 +434,7 @@ router.get("/:iduser", async function (req, res, next) {
       sql += " order by f.id desc";
 
       const records = await seq.query(sql, {
-         //logging: console.log,
+         logging: console.log,
          type: QueryTypes.SELECT,
       });
       res.send(records);
