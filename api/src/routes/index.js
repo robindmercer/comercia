@@ -98,6 +98,7 @@ router.use('/statusworkflow', require('./statusworkflow')) // Status Workflow
 router.use('/companiacuenta', companiacuenta) // Compañia Cuenta
 router.use('/canal', canal) // Canal
 router.use('/canaloc', canaloc) // CanalOC  
+router.use('/canalocfac', require('./canalocfac')) // Actualizar factura de CanalOC
 router.use('/canaltab', canaltab) // CanalTab
 router.use('/canalgtos', canalgtos) // CanalGtos
 router.use('/canaltabgtos', canaltabgtos) // CanalTab
