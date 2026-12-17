@@ -37,13 +37,25 @@ router.post('/', async function (req, res) {
 
   try {
     const records = await seq.query(
-      `UPDATE facturas
-       SET cli_id = :cli_id, fecha = :fecha, subtotal = :subtotal, iva = :iva,
-           dhl = :dhl, total = :total, moneda = :moneda
-       WHERE id = :fac_id
-       RETURNING id`,
+      `WITH updated_factura AS (
+         UPDATE facturas
+         SET cli_id = :cli_id, fecha = :fecha, subtotal = :subtotal, iva = :iva,
+             dhl = :dhl, total = :total, moneda = :moneda
+         WHERE id = :fac_id
+         RETURNING id, cot_id
+       ),
+       updated_cotizacion AS (
+         UPDATE cotizacion c
+         SET fecha = :fecha
+         FROM updated_factura uf
+         WHERE c.id = uf.cot_id
+         RETURNING c.id
+       )
+       SELECT uf.id
+       FROM updated_factura uf
+       LEFT JOIN updated_cotizacion uc ON uc.id = uf.cot_id`,
       {
-        replacements: { fac_id, cli_id, fecha, subtotal, iva, dhl, total, moneda, usr_id },
+        replacements: { fac_id, cli_id, fecha, subtotal, iva, dhl, total, moneda },
         type: QueryTypes.SELECT,
       }
     );
