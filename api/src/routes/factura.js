@@ -158,9 +158,10 @@ router.get("/marketing", async function (req, res, next) {
          ) as facturas
          from facturas f
          join clientes cl on cl.id = f.cli_id
-         join direccion d on d.orden = f.dir_id and d.cli_id = f.cli_id
+         // left join direccion d on d.orden = f.dir_id and d.cli_id = f.cli_id
          join cotizacion c on c.id = f.cot_id
          where f.cod_status in (6,7,8,10,13,14)
+         order by c.fecha desc, f.id desc
          `;
       console.log("sql: ", sql);
 
