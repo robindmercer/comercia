@@ -101,6 +101,7 @@ router.use('/canaloc', canaloc) // CanalOC
 router.use('/canalocMark', require('./canalocMark')) // CanalOC Marketing
 router.use('/canalocfac', require('./canalocfac')) // Actualizar factura de CanalOC
 router.use('/canaltab', canaltab) // CanalTab
+router.use('/canalcategoria', require('./canalcategoria')) // CanalCategoria
 router.use('/canalgtos', canalgtos) // CanalGtos
 router.use('/canaltabgtos', canaltabgtos) // CanalTab
 router.use('/contratos_plantillas', contratosPlantillas) // Contratos Plantillas
