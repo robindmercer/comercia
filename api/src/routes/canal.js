@@ -45,12 +45,13 @@ router.get('/id/:id', async function (req, res, next) {
 // Crear un nuevo canal
 router.post('/', async function (req, res, next) {
   try {
-    const { fecha, codcanal, presupuesto, cod_status } = req.body;
-    const sql = `INSERT INTO canal (fecha, codcanal, presupuesto, cod_status) 
-                 VALUES ('${fecha}', '${codcanal}', ${presupuesto}, ${cod_status}) 
+    const { fecha, codcanal, cat_id, presupuesto, cod_status } = req.body;
+    const sql = `INSERT INTO canal (fecha, codcanal, cat_id, presupuesto, cod_status)
+                 VALUES ('${fecha}', '${codcanal}', :cat_id, ${presupuesto}, ${cod_status})
                  RETURNING id`;
     const result = await seq.query(sql, {
-      type: QueryTypes.INSERT
+      type: QueryTypes.INSERT,
+      replacements: { cat_id: cat_id === undefined ? null : cat_id },
     });
     res.send({ id: result[0][0]?.id || result[0]?.id, message: 'Canal creado exitosamente' });
   } catch (error) {
@@ -63,17 +64,22 @@ router.post('/', async function (req, res, next) {
 router.put('/id/:id', async function (req, res, next) {
   try {
     const { id } = req.params;
-    const { fecha, codcanal, presupuesto, cod_status } = req.body;
+    const { fecha, codcanal, cat_id, presupuesto, cod_status } = req.body;
     let sql = 'UPDATE canal SET ';
     const updates = [];
+    const replacements = {};
     
     if (fecha) updates.push(`fecha = '${fecha}'`);
     if (codcanal) updates.push(`codcanal = '${codcanal}'`);
+    if (cat_id !== undefined) {
+      updates.push('cat_id = :cat_id');
+      replacements.cat_id = cat_id;
+    }
     if (presupuesto) updates.push(`presupuesto = ${presupuesto}`);
     if (cod_status !== undefined) updates.push(`cod_status = ${cod_status}`);
     
     sql += updates.join(', ') + ` WHERE id = ${id}`;
-    await seq.query(sql);
+    await seq.query(sql, { replacements });
     res.send({ message: 'Canal actualizado exitosamente' });
   } catch (error) {
     console.log(error);

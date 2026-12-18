@@ -16,6 +16,10 @@ module.exports = (sequelize) => {
             type: DataTypes.INTEGER,
             allowNull: false,
         },    
+        cat_id: {
+            type: DataTypes.INTEGER,
+            allowNull: true,
+        },
         presupuesto: {
             type: DataTypes.NUMERIC,
             allowNull: false,
